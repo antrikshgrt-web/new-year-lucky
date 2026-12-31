@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, Lucky</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f3b3a;color:#fff3f6;font:1.2rem/1.8 Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:34rem;padding:2rem 1.5rem;position:relative;z-index:1}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.2;margin:0 0 1rem}
+button{font:700 1.05rem system-ui,sans-serif;border:0;border-radius:3rem;padding:.8rem 1.6rem;margin:.5rem;background:#ffc857;color:#2a1c05;cursor:pointer}
+#no{background:#fff3f6;position:relative;transition:transform .2s}
+[hidden]{display:none!important}
+#text p{animation:in .6s}
+@keyframes in{from{opacity:0}}
+.h{position:fixed;bottom:-40px;color:#ffc857;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-120vh) rotate(30deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.h{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="start">
+<h1>Oye Lucky!</h1>
+<p>I made something for my favourite wandering partner.</p>
+<button id="open">Open it, bro</button>
+</div>
+<div id="letter" hidden>
+<div id="text" aria-live="polite"></div>
+<button id="next">Keep going</button>
+</div>
+<div id="quiz" hidden>
+<p>Last question: are we wandering more in 2027?</p>
+<button id="yes">Obviously</button><button id="no">No</button>
+<p id="end" role="status"></p>
+</div>
+</main>
+<script>
+function el(i){return document.getElementById(i)}
+function heart(){var h=document.createElement('span');h.className='h';h.textContent='✦';h.style.left=Math.random()*95+'vw';h.style.fontSize=12+Math.random()*26+'px';h.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},10000)}
+setInterval(heart,450);
+document.addEventListener('click',function(){for(var n=0;n<4;n++)heart()});
+var lines=[
+"Happy New Year, Lucky, my number one partner for wandering around,",
+"the guy who turns a pointless walk into the best part of the day,",
+"thank you for being with me all the time, in the fun, the boredom and the bad days,",
+"for listening to my nonsense and adding even more of your own,",
+"you never made a big deal of being there, you just were,",
+"so in 2027 let’s roam more streets, make more memories and get into only small trouble,",
+"and whenever you need someone, I’m coming, though you may have to buy the snacks. 🤜🤛<br>Yours, Avi"];
+var i=0;
+function more(){var p=document.createElement('p');p.innerHTML=lines[i++];el('text').appendChild(p);p.scrollIntoView({block:'nearest'});if(i==lines.length){el('next').hidden=true;el('quiz').hidden=false}}
+el('open').onclick=function(){el('start').hidden=true;el('letter').hidden=false;more()};
+el('next').onclick=more;
+var runs=0;
+el('no').onclick=function(){runs++;if(runs<4){this.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*80-20)+'px)'}else{this.hidden=true;el('end').textContent='No is not an option. Get your shoes on.'}};
+el('yes').onclick=function(){el('no').hidden=true;el('end').textContent='Done! First round of snacks is on you. 🎉';for(var n=0;n<30;n++)heart()};
+</script>
+</body>
+</html>
